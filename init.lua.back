@@ -1,0 +1,18 @@
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.mapleader = " "
+
+---Execute vim.cmd commands in pure lua. Intended for use as RHS when creating a keymap
+---@param command function
+---@param args? string|table
+---@return function
+_G.luacmd = function(command, args)
+	return function()
+		command(args)
+	end
+end
+
+require("options")
+require("keymaps")
+require("autocmds")
+-- require("lsp")
