@@ -1,6 +1,5 @@
 vim.keymap.set("n", "<leader>w", bind(vim.cmd.write), { silent = true, desc = "Save current buffer" })
-vim.keymap.set("n", "<leader>W", bind(vim.cmd.write, "++p"),
-  { silent = true, desc = "Save buffer, create direction if needed" })
+vim.keymap.set("n", "<leader>W", bind(vim.cmd.write, "++p"), { silent = true, desc = "Save buffer, create direction if needed" })
 vim.keymap.set("n", "<leader>q", bind(vim.cmd.quit), { silent = true, desc = "Quit current window" })
 vim.keymap.set("n", "<leader>Q", bind(vim.cmd.quit, { bang = true }), { silent = true, desc = "Force quit window" })
 vim.keymap.set("n", "<leader>x", bind(vim.cmd.exit), { silent = true, desc = "Save buffer and quit window" })
@@ -36,10 +35,8 @@ vim.keymap.set("n", "<C-l>", bind(vim.cmd.wincmd, "l"), { silent = true, desc = 
 
 vim.keymap.set("n", "<C-Up>", bind(vim.cmd.resize, "+2"), { desc = "Increase window height" })
 vim.keymap.set("n", "<C-Down>", bind(vim.cmd.resize, "-2"), { desc = "Decrease window height" })
-vim.keymap.set("n", "<C-Left>", bind(vim.cmd.resize, { "-2", mods = { vertical = true } }),
-  { desc = "Decrease window width" })
-vim.keymap.set("n", "<C-Right>", bind(vim.cmd.resize, { "+2", mods = { vertical = true } }),
-  { desc = "Increase window width" })
+vim.keymap.set("n", "<C-Left>", bind(vim.cmd.resize, { "-2", mods = { vertical = true } }), { desc = "Decrease window width" })
+vim.keymap.set("n", "<C-Right>", bind(vim.cmd.resize, { "+2", mods = { vertical = true } }), { desc = "Increase window width" })
 
 vim.keymap.set({ "n", "v" }, "<A-j>", bind(move_lines, 1), { desc = "Sposta in giù" })
 vim.keymap.set({ "n", "v" }, "<A-k>", bind(move_lines, -1), { desc = "Sposta in su" })
@@ -65,9 +62,12 @@ vim.keymap.set("x", "<leader>p", bind([["_dP]]), { desc = "Paste without losing 
 
 
 -- DIAGNOSTICS
-vim.keymap.set("n", "<leader>d", bind(vim.diagnostic.open_float, { border = "rounded" }),
-  { desc = "Show line diagnostics" })
-vim.keymap.set("n", "<leader>n", bind(vim.diagnostic.jump, { count = 1 }),
-  { desc = "Next error" })
-vim.keymap.set("n", "<leader>p", bind(vim.diagnostic.jump, { count = -1 }),
-  { desc = "Previous error" })
+vim.keymap.set("n", "<leader>d", bind(vim.diagnostic.open_float, { border = "rounded" }), { desc = "Show line diagnostics" })
+vim.keymap.set("n", "<leader>n", bind(vim.diagnostic.jump, { count = 1 }), { desc = "Next error" })
+vim.keymap.set("n", "<leader>p", bind(vim.diagnostic.jump, { count = -1 }), { desc = "Previous error" })
+
+-- AUTOCOMPLETION NAVIGATION (Valido sia in Insert mode che in Command-line mode)
+vim.keymap.set({ "i", "c" }, "<Tab>", pum_key("next"), { expr = true, desc = "Completion: Next item" })
+vim.keymap.set({ "i", "c" }, "<S-Tab>", pum_key("prev"), { expr = true, desc = "Completion: Previous item" })
+vim.keymap.set({ "i", "c" }, "<CR>", pum_key("confirm"), { expr = true, desc = "Completion: Confirm item" })
+vim.keymap.set({ "i", "c" }, "<Esc>", pum_key("close"), { expr = true, desc = "Completion: Close menu" })

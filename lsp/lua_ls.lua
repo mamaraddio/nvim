@@ -45,7 +45,7 @@ return {
         version = "LuaJIT",
       },
       diagnostics = {
-        globals = { "vim", "bind", "counted_cmd" },
+        globals = { "vim", "bind", "counted_cmd", "pum_key" },
       },
       workspace = {
         library = vim.api.nvim_get_runtime_file("", true),
@@ -53,6 +53,19 @@ return {
       },
       telemetry = {
         enable = false,
+      },
+      format = {
+        defaultConfig = {
+          max_line_length = "130",
+        }
+      },
+      hint = {
+        enable = true
+      },
+      completion = {
+        callSnippet    = "Both",
+        displayContext = "1",
+        keywordSnippet = "Both",
       },
     },
   },
